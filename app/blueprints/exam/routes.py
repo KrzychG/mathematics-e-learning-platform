@@ -160,7 +160,6 @@ def start_exam():
         tasks = _get_or_create_exam_tasks(required_count=EXAM_REQUIRED_TASKS)
     new_attempt = ExamAttempt(
         user_id=current_user.id,
-        title='Próbny Egzamin - Poziom Podstawowy',
         score=0,
         total_tasks=len(tasks),
         passed=False,

@@ -89,7 +89,7 @@ def test_exam_views_formatting_and_xss(exam_client):
                     explanation='Wyjaśnienie: $$2+2=4$$<img src=x onerror="alert(1)"><script>alert("e_xss")</script>')
         db.session.add(task)
         db.session.flush()
-        att = ExamAttempt(user_id=u1_id, title='Test XSS', score=1, total_tasks=1, passed=True, is_completed=False, task_ids=[task.id], answers={str(task.id): 'A'})
+        att = ExamAttempt(user_id=u1_id, score=1, total_tasks=1, passed=True, is_completed=False, task_ids=[task.id], answers={str(task.id): 'A'})
         db.session.add(att)
         db.session.commit()
         att_id = att.id
@@ -111,8 +111,8 @@ def test_exam_result_cards_and_generating(exam_client):
     assert client.post('/exam/start', headers={'Accept': 'application/json'}).get_json()['success'] is True
 
     with app.app_context():
-        att_unans = ExamAttempt(user_id=u1_id, title='Unans', score=0, total_tasks=20, passed=False, is_completed=True, task_ids=[1], answers={})
-        att_orph = ExamAttempt(user_id=u1_id, title='Orph', score=0, total_tasks=20, passed=False, is_completed=True, task_ids=[999901], answers={})
+        att_unans = ExamAttempt(user_id=u1_id, score=0, total_tasks=20, passed=False, is_completed=True, task_ids=[1], answers={})
+        att_orph = ExamAttempt(user_id=u1_id, score=0, total_tasks=20, passed=False, is_completed=True, task_ids=[999901], answers={})
         db.session.add_all([att_unans, att_orph])
         db.session.commit()
         unans_id, orph_id = att_unans.id, att_orph.id

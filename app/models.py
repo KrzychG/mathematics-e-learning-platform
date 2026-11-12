@@ -280,7 +280,6 @@ class ExamAttempt(db.Model):
 
     id = db.Column(db.Integer, primary_key=True)
     user_id = db.Column(db.Integer, db.ForeignKey('users.id', ondelete='CASCADE'), nullable=False)
-    title = db.Column(db.String(120), default='Próbny Egzamin - Poziom Podstawowy')
     created_at = db.Column(db.DateTime, default=utc_now, index=True)
     completed_at = db.Column(db.DateTime, nullable=True)
     score = db.Column(db.Integer, default=0)

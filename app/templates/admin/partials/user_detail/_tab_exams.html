@@ -23,7 +23,7 @@
                 <thead class="table-light">
                     <tr>
                         <th scope="col" class="ps-3">Data rozpoczęcia</th>
-                        <th scope="col">Tytuł arkusza</th>
+                        <th scope="col">Arkusz</th>
                         <th scope="col">Punkty</th>
                         <th scope="col">Wynik</th>
                         <th scope="col">Czas pracy</th>
@@ -36,7 +36,7 @@
                         <td class="ps-3 text-muted small text-nowrap">
                             {{ render_local_time(e.created_at) }}
                         </td>
-                        <td class="fw-semibold">{{ e.title }}</td>
+                        <td class="fw-semibold">Arkusz #{{ e.id }}</td>
                         <td>
                             <span class="fw-bold">{{ e.score }}</span> / {{ e.total_tasks }}
                         </td>

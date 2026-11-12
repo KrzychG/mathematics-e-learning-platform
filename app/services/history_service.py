@@ -28,7 +28,7 @@ class HistoryEntry:
             self.created_at = obj.completed_at or obj.created_at
             self.is_correct = obj.passed
             self.exam = obj
-            self.title = obj.title or 'Próbny Egzamin'
+            self.title = 'Próbny Egzamin - Poziom Podstawowy'
             self.score = obj.score
             self.total_tasks = obj.total_tasks
             self.percentage = obj.percentage

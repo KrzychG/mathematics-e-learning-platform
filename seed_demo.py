@@ -248,7 +248,6 @@ def seed_demo_data(clean: bool = False):
             exam_end = exam_start + timedelta(minutes=28, seconds=45)
             exam_att = ExamAttempt(
                 user_id=anna.id,
-                title='Próbny Egzamin – Poziom Podstawowy',
                 created_at=exam_start,
                 completed_at=exam_end,
                 score=score,
@@ -298,7 +297,6 @@ def seed_demo_data(clean: bool = False):
             }
             db.session.add(ExamAttempt(
                 user_id=jan.id,
-                title='Próbny Egzamin – Poziom Podstawowy',
                 created_at=now - timedelta(days=4),
                 completed_at=now - timedelta(days=4) + timedelta(minutes=42),
                 score=10,

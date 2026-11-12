@@ -108,7 +108,7 @@ def test_achievements_catalog_and_triggers(student_client, student_user, user_fa
         db.session.add(Attempt(user_id=user.id, task_id=task.id, user_answer='2', is_correct=True, created_at=now - timedelta(days=1)))
     for idx, t in enumerate(topics):
         db.session.add(UserTopicProgress(user_id=user.id, topic_id=t.id, current_difficulty=5 if idx < 3 else 2))
-    db.session.add(ExamAttempt(user_id=user.id, title='E', score=17, total_tasks=20, passed=True, is_completed=True))
+    db.session.add(ExamAttempt(user_id=user.id, score=17, total_tasks=20, passed=True, is_completed=True))
     db.session.commit()
 
     unlocked = {b.trigger_condition for b in _check_and_award_achievements(user.id, hit_streak_3=True)}

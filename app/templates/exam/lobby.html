@@ -84,7 +84,7 @@
                         {% for att in attempts %}
                         <tr>
                             <td>
-                                <div class="fw-semibold">{{ att.title }}</div>
+                                <div class="fw-semibold">Próbny Egzamin - Poziom Podstawowy</div>
                                 <small class="text-muted">Arkusz #{{ att.id }}</small>
                             </td>
                             <td>{% if att.completed_at %}{{ render_local_time(att.completed_at, 'date-time') }}{% else %}{{ render_local_time(att.created_at, 'date-only') }}{% endif %}</td>
